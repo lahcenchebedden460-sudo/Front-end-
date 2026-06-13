@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16;
+  --panel:#0e1426;
+  --panel2:#121a30;
+  --border:#1f2b4a;
+  --text:#e7ecff;
+  --muted:#8b97bf;
+  --accent1:#5b6cff;
+  --accent2:#a855f7;
+  --accent3:#22d3ee;
+  --pink:#ec4899;
+  --green:#22c55e;
+  --red:#ef4444;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Tajawal', sans-serif;
+  background:radial-gradient(circle at 20% 0%, #131c3a 0%, var(--bg) 45%), var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+a{color:inherit; text-decoration:none;}
+.font-display{font-family:'Orbitron', sans-serif;}
+
+/* ===== Layout ===== */
+.app{
+  display:grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "logo header"
+    "sidebar main";
+  min-height:100vh;
+}
+
+/* ===== Header ===== */
+.header{
+  grid-area:header;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:14px 24px;
+  background:linear-gradient(90deg, rgba(91,108,255,.10), rgba(168,85,247,.08));
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:30;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:1;
+  flex-wrap:wrap;
+}
+.nav a{
+  display:flex; align-items:center; gap:6px;
+  padding:9px 14px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:.92rem;
+  color:var(--muted);
+  white-space:nowrap;
+  transition:.2s;
+}
+.nav a:hover{color:var(--text); background:rgba(255,255,255,.04);}
+.nav a.active{
+  color:#fff;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  box-shadow:0 4px 18px rgba(91,108,255,.4);
+}
+.icon{width:18px;height:18px;flex:none;}
+
+.searchbox{
+  display:flex; align-items:center; gap:8px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:9px 14px;
+  min-width:220px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+.searchbox input{
+  background:none; border:none; outline:none; color:var(--text);
+  font-family:inherit; width:100%;
+}
+.header-icons{display:flex; align-items:center; gap:14px;}
+.header-icons .icon{width:22px;height:22px; color:var(--muted); cursor:pointer; transition:.2s;}
+.header-icons .icon:hover{color:var(--accent3);}
+.notif{position:relative;}
+.notif .dot{
+  position:absolute; top:-6px; right:-8px;
+  background:var(--accent2); color:#fff; font-size:.65rem;
+  border-radius:50%; width:18px; height:18px;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+}
+.avatar{
+  width:34px; height:34px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:.85rem; color:#fff; flex:none;
+}
+
+/* ===== Logo block ===== */
+.logo-block{
+  grid-area:logo;
+  display:flex; align-items:center; gap:12px;
+  padding:14px 24px;
+  border-bottom:1px solid var(--border);
+  border-left:1px solid var(--border);
+}
+.logo-mark{
+  width:46px; height:46px; border-radius:14px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent3));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Orbitron'; font-weight:800; font-size:1.4rem; color:#fff;
+  box-shadow:0 0 22px rgba(34,211,238,.45);
+  flex:none;
+}
+.logo-text .title{font-family:'Orbitron'; font-weight:800; font-size:1.15rem; letter-spacing:1px;}
+.logo-text .title span{color:var(--accent3);}
+.logo-text .sub{font-size:.62rem; color:var(--muted); letter-spacing:3px; margin-top:2px;}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  grid-area:sidebar;
+  border-left:1px solid var(--border);
+  padding:18px 14px;
+  display:flex; flex-direction:column; gap:4px;
+}
+.side-link{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 14px;
+  border-radius:12px;
+  font-weight:700; font-size:.92rem;
+  color:var(--muted);
+  transition:.2s;
+}
+.side-link:hover{ color:var(--text); background:rgba(255,255,255,.04);}
+.side-link.active{
+  color:#fff;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  box-shadow:0 6px 20px rgba(91,108,255,.35);
+}
+.side-link .icon{width:20px;height:20px; flex:none;}
+.side-link.heart .icon{color:var(--pink);}
+.side-link.folder .icon{color:#fbbf24;}
+.side-link.send .icon{color:var(--accent3);}
+
+.quote-card{
+  margin-top:18px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  font-size:.85rem;
+  line-height:1.9;
+  color:var(--muted);
+  position:relative;
+}
+.quote-card .mark{
+  font-size:2rem; color:var(--accent2); font-family:'Orbitron';
+  display:block; line-height:.6; margin-bottom:6px;
+}
+.quote-card .by{
+  display:block; margin-top:10px; color:var(--text); font-weight:700; text-align:left;
+}
+
+.social-row{
+  margin-top:auto;
+  display:flex; gap:10px; padding-top:18px;
+}
+.social-row a{
+  width:36px; height:36px; border-radius:10px;
+  background:var(--panel2); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); transition:.2s;
+}
+.social-row a:hover{color:#fff; border-color:var(--accent1); background:rgba(91,108,255,.15);}
+.social-row .icon{width:17px;height:17px;}
+
+/* ===== Main ===== */
+.main{
+  grid-area:main;
+  padding:22px 24px 60px;
+  display:flex; flex-direction:column; gap:22px;
+}
+
+/* ----- Hero ----- */
+.hero-row{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap:18px;
+}
+.hero{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(circle at 75% 40%, rgba(34,211,238,.25), transparent 45%),
+    radial-gradient(circle at 60% 75%, rgba(236,72,153,.25), transparent 50%),
+    linear-gradient(120deg, #0a1230 0%, #150c2e 55%, #1a0f2f 100%);
+  min-height:340px;
+  display:flex; align-items:center;
+  padding:36px;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(transparent 95%, rgba(255,255,255,.04) 100%),
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,.04) 100%);
+  background-size: 40px 40px;
+  pointer-events:none;
+  opacity:.5;
+}
+.hero-content{position:relative; z-index:2; max-width:560px;}
+.hero h1{
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:900; line-height:1.5; margin-bottom:14px;
+}
+.hero h1 .grad{
+  background:linear-gradient(90deg,var(--accent3),var(--accent2),var(--pink));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p{color:var(--muted); font-size:1rem; line-height:1.9; margin-bottom:24px; max-width:480px;}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 26px; border-radius:14px; font-weight:800; font-size:.95rem;
+  transition:.2s; border:1px solid transparent; cursor:pointer;
+}
+.btn-grad{
+  background:linear-gradient(90deg,var(--accent1),var(--pink));
+  color:#fff; box-shadow:0 8px 24px rgba(168,85,247,.35);
+}
+.btn-grad:hover{transform:translateY(-2px); box-shadow:0 12px 30px rgba(168,85,247,.5);}
+.btn-outline{
+  background:rgba(255,255,255,.04);
+  border-color:var(--border);
+  color:var(--text);
+}
+.btn-outline:hover{border-color:var(--accent3); color:var(--accent3);}
+
+/* hero decorative "screens" */
+.hero-deco{
+  position:absolute; left:5%; bottom:0; width:46%; height:78%;
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.hero-deco .figure{
+  width:100%; height:100%;
+  border-radius:18px 18px 0 0;
+  background:
+    linear-gradient(180deg, rgba(91,108,255,.18), rgba(10,12,32,.6)),
+    repeating-linear-gradient(90deg, rgba(34,211,238,.08) 0 2px, transparent 2px 40px);
+  border:1px solid rgba(34,211,238,.25);
+  position:relative;
+  overflow:hidden;
+}
+.hero-deco .figure::before{
+  content:"</NEXORA>";
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+  font-family:'Orbitron'; font-weight:800; color:rgba(34,211,238,.6); font-size:.85rem; letter-spacing:2px;
+}
+.hero-deco .figure::after{
+  content:"01001 NEXORA.AI 11010 SYS_OK 00111 RUN::Lab";
+  position:absolute; top:18px; left:14px; right:14px;
+  font-family:'Orbitron'; font-size:.55rem; line-height:2; color:rgba(168,85,247,.55);
+  white-space:pre-wrap;
+}
+
+/* ----- Stats panel ----- */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+.panel-title{
+  display:flex; align-items:center; justify-content:space-between;
+  font-weight:800; font-size:1.02rem; margin-bottom:16px;
+}
+.panel-title .icon{width:20px; height:20px; color:var(--accent3);}
+.stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.stat{
+  border-radius:14px; padding:16px 14px; text-align:center;
+  border:1px solid var(--border);
+}
+.stat .num{font-family:'Orbitron'; font-size:1.5rem; font-weight:800;}
+.stat .lbl{font-size:.78rem; color:var(--muted); margin-top:4px;}
+.stat.s1{background:linear-gradient(145deg, rgba(91,108,255,.18), transparent);}
+.stat.s1 .num{color:var(--accent1);}
+.stat.s2{background:linear-gradient(145deg, rgba(236,72,153,.18), transparent);}
+.stat.s2 .num{color:var(--pink);}
+.stat.s3{background:linear-gradient(145deg, rgba(34,197,94,.18), transparent);}
+.stat.s3 .num{color:var(--green);}
+.stat.s4{background:linear-gradient(145deg, rgba(34,211,238,.18), transparent);}
+.stat.s4 .num{color:var(--accent3);}
+
+.quick-tools{margin-top:18px;}
+.quick-tools .panel-title{margin-bottom:12px; font-size:.92rem; justify-content:flex-start; gap:8px;}
+.tools-row{display:flex; gap:10px;}
+.tool-chip{
+  width:46px; height:46px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--panel2); border:1px solid var(--border);
+  font-weight:800; font-size:.85rem;
+  transition:.2s;
+}
+.tool-chip:hover{border-color:var(--accent3); transform:translateY(-2px);}
+
+/* ----- Section heading ----- */
+.section-head{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px; flex-wrap:wrap; gap:12px;
+}
+.section-head h2{
+  font-size:1.25rem; font-weight:900;
+  display:flex; align-items:center; gap:10px;
+}
+.section-head h2 .icon{width:22px;height:22px; color:var(--accent2);}
+.section-head h2 .hl{
+  background:linear-gradient(90deg,var(--accent3),var(--accent2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.filters{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.filter{
+  padding:7px 16px; border-radius:999px; font-size:.82rem; font-weight:700;
+  border:1px solid var(--border); color:var(--muted); cursor:pointer; transition:.2s;
+}
+.filter.active{
+  background:linear-gradient(90deg,var(--accent1),var(--pink)); color:#fff; border-color:transparent;
+}
+.filter:hover:not(.active){border-color:var(--accent3); color:var(--text);}
+.arrowbtn{
+  width:32px;height:32px; border-radius:50%;
+  border:1px solid var(--border); display:flex; align-items:center; justify-content:center;
+  color:var(--muted); cursor:pointer;
+}
+
+/* ----- Gallery + side cards ----- */
+.gallery-row{
+  display:grid;
+  grid-template-columns: 2.6fr 1fr 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.gallery{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+}
+.card-img{
+  position:relative; border-radius:16px; overflow:hidden;
+  border:1px solid var(--border);
+  aspect-ratio:3/4;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.card-img .bg{position:absolute; inset:0; opacity:.85;}
+.card-img .bg.b1{background:linear-gradient(150deg,#1a0a14,#3b0b18 40%,#0e1530); }
+.card-img .bg.b2{background:linear-gradient(150deg,#06101f,#10306b 50%,#000);}
+.card-img .bg.b3{background:linear-gradient(150deg,#0c2417,#1d5c3a 45%,#04140d);}
+.card-img .bg.b4{background:linear-gradient(150deg,#1a0a2e,#3b1d6b 45%,#05030f);}
+.card-img .heart{
+  position:absolute; top:10px; right:10px; z-index:3;
+  width:30px;height:30px; border-radius:50%;
+  background:rgba(0,0,0,.45); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  cursor:pointer;
+}
+.card-img .heart .icon{width:15px;height:15px;}
+.card-img .info{
+  position:relative; z-index:2;
+  background:linear-gradient(0deg, rgba(7,11,22,.92), transparent 100%);
+  padding:30px 12px 12px;
+}
+.card-img .info .name{font-weight:800; font-size:.9rem; margin-bottom:6px;}
+.card-img .info .src{
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:.72rem; color:var(--muted);
+}
+.card-img .info .src .icon{width:14px;height:14px;}
+.card-img .info .src .copy{
+  width:26px;height:26px; border-radius:8px; background:rgba(255,255,255,.06);
+  display:flex; align-items:center; justify-content:center; color:var(--muted);
+}
+
+/* side promo cards */
+.promo{
+  border-radius:18px; padding:22px; border:1px solid var(--border);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; gap:14px; min-height:260px;
+}
+.promo .bg{position:absolute; inset:0; opacity:.55;}
+.promo.webdev{background:linear-gradient(160deg,#0a1a3a,#04060f 70%);}
+.promo.webdev .bg{background:repeating-linear-gradient(135deg, rgba(34,211,238,.08) 0 2px, transparent 2px 28px);}
+.promo.cyber{background:linear-gradient(160deg,#3a0a16,#04060f 70%);}
+.promo.cyber .bg{background:repeating-linear-gradient(45deg, rgba(239,68,68,.07) 0 2px, transparent 2px 28px);}
+.promo-content{position:relative; z-index:2; display:flex; flex-direction:column; gap:10px;}
+.promo-icon{
+  width:42px;height:42px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+}
+.promo.webdev .promo-icon{background:rgba(34,211,238,.18); color:var(--accent3);}
+.promo.cyber .promo-icon{background:rgba(239,68,68,.18); color:var(--red);}
+.promo h3{font-size:1.2rem; font-weight:900;}
+.promo p{color:var(--muted); font-size:.85rem;}
+.promo .btn{align-self:flex-start; font-size:.82rem; padding:9px 20px;}
+.promo.webdev .btn{background:rgba(34,211,238,.18); color:var(--accent3);}
+.promo.cyber .btn{background:rgba(239,68,68,.18); color:var(--red);}
+.promo-figure{
+  margin-top:auto; height:90px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(135deg, rgba(255,255,255,.04), transparent);
+  position:relative; z-index:2;
+}
+
+/* ----- bottom grid ----- */
+.bottom-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1.2fr;
+  gap:18px;
+}
+.feature-card{
+  border-radius:18px; border:1px solid var(--border); overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.feature-card .img{
+  height:170px; position:relative;
+  background:linear-gradient(150deg,#1a0a2a,#06203b 60%, #04060f);
+}
+.feature-card .img.cyber{background:linear-gradient(150deg,#2a0a14,#3b0b18 55%,#04060f);}
+.feature-card .img .badge{
+  position:absolute; top:12px; right:12px;
+  background:linear-gradient(90deg,var(--accent1),var(--pink));
+  font-size:.7rem; font-weight:800; padding:5px 12px; border-radius:999px;
+}
+.feature-card .body{padding:16px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.feature-card h3{font-size:1.05rem; font-weight:900; line-height:1.6;}
+.feature-card p{font-size:.8rem; color:var(--muted); line-height:1.8;}
+.feature-card .btn{margin-top:auto; align-self:flex-start; font-size:.78rem; padding:9px 18px;}
+
+/* article list */
+.list-panel .panel-title{font-size:1.05rem;}
+.article-item{
+  display:flex; gap:12px; align-items:flex-start;
+  padding:12px 0; border-bottom:1px solid var(--border);
+}
+.article-item:last-child{border-bottom:none;}
+.article-thumb{
+  width:46px;height:46px; border-radius:10px; flex:none;
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  background:linear-gradient(135deg, rgba(91,108,255,.25), rgba(34,211,238,.18));
+}
+.article-info h4{font-size:.88rem; font-weight:800; line-height:1.6; margin-bottom:4px;}
+.article-info .date{font-size:.74rem; color:var(--muted);}
+
+/* tools list */
+.tool-item{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 0; border-bottom:1px solid var(--border);
+  font-weight:700; font-size:.9rem;
+}
+.tool-item:last-child{border-bottom:none;}
+.tool-item .icon{width:18px;height:18px; color:var(--accent3); flex:none;}
+.list-panel .btn{width:100%; justify-content:center; margin-top:14px;}
+
+/* projects */
+.projects-card .img{height:200px;}
+.projects-card .img .badge{background:linear-gradient(90deg,var(--accent2),var(--pink));}
+
+/* footer note */
+.footer-note{
+  text-align:center; color:var(--muted); font-size:.78rem; padding-top:6px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1100px){
+  .gallery-row{grid-template-columns:1fr;}
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .bottom-grid{grid-template-columns:1fr 1fr;}
+  .hero-row{grid-template-columns:1fr;}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr; grid-template-areas:"logo" "header" "main";}
+  .sidebar{display:none;}
+  .nav{display:none;}
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .bottom-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Logo -->
+  <div class="logo-block">
+    <div class="logo-mark">N</div>
+    <div class="logo-text">
+      <div class="title">NEXORA <span>LAB</span></div>
+      <div class="sub">AI · WEB · CYBERSECURITY</div>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header">
+    <nav class="nav">
+      <a class="active" href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        الرئيسية
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+        AI Prompts
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13 5-2 14"/></svg>
+        Web Dev
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.5 8.4 8 9 4.5-.6 8-4.6 8-9V6l-8-3z"/></svg>
+        CyberSec
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        المقالات
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        الأدوات
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 0 0 2 2h6l2 2 2-2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-6L9 3H5a2 2 0 0 0-2 2z"/></svg>
+        المشاريع
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        حولي
+      </a>
+    </nav>
+
+    <div class="searchbox">
+      <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+      <input type="text" placeholder="ابحث عن شيء...">
+    </div>
+
+    <div class="header-icons">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <div class="notif">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="dot">3</span>
+      </div>
+      <div class="avatar">L</div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="side-link active" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+      الرئيسية
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      AI Images
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/></svg>
+      Prompts Library
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13 5-2 14"/></svg>
+      Web Developer
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.5 8.4 8 9 4.5-.6 8-4.6 8-9V6l-8-3z"/></svg>
+      Cyber Security
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Tools & Resources
+    </a>
+    <a class="side-link" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+      المقالات
+    </a>
+    <a class="side-link folder" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v10a2 2 0 0 0 2 2h6l2 2 2-2h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-6L9 3H5a2 2 0 0 0-2 2z"/></svg>
+      مشاريعي
+    </a>
+    <a class="side-link heart" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg>
+      مفضلاتي
+    </a>
+    <a class="side-link send" href="#">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+      تواصل معي
+    </a>
+
+    <div class="quote-card">
+      <span class="mark">“</span>
+      الإبداع هو ذكاء يستمتع بالحرية.
+      <span class="by">— Lahcen</span>
+    </div>
+
+    <div class="social-row">
+      <a href="#" title="GitHub">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="#" title="Telegram">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 2.6 12.1c-.9.36-.9 1.6.05 1.9l4.6 1.4 1.8 5.4c.27.8 1.35 1 1.95.34l2.6-2.9 4.9 3.6c.78.57 1.9.13 2.07-.83l3-15.7c.18-1-.83-1.78-1.7-1.4zM8.9 14.5l-1-3 9.7-6.5-7.5 8.4-.1.1z"/></svg>
+      </a>
+      <a href="#" title="Instagram">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="#" title="LinkedIn">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="hero-row">
+      <div class="hero">
+        <div class="hero-deco"><div class="figure"></div></div>
+        <div class="hero-content" style="margin-right:auto; text-align:right;">
+          <h1>مرحباً بك في عالم <span class="grad">الإبداع والتقنية</span></h1>
+          <p>مكتبة ضخمة من صور الذكاء الاصطناعي مع البرومتات، شروحات تطوير الويب، الأمن السيبراني، أدوات مفيدة والمزيد...</p>
+          <div class="hero-actions">
+            <a class="btn btn-grad" href="#">
+              استكشف الآن
+              <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#">
+              <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+              AI Prompts
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats panel -->
+      <div class="panel">
+        <div class="panel-title">
+          أحدث الإحصائيات
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-4 4"/></svg>
+        </div>
+        <div class="stats-grid">
+          <div class="stat s1"><div class="num">+500</div><div class="lbl">AI Prompts</div></div>
+          <div class="stat s2"><div class="num">+300</div><div class="lbl">صور مميزة</div></div>
+          <div class="stat s3"><div class="num">+50</div><div class="lbl">مقال تقني</div></div>
+          <div class="stat s4"><div class="num">+20</div><div class="lbl">مشروع</div></div>
+        </div>
+
+        <div class="quick-tools">
+          <div class="panel-title">أدوات سريعة</div>
+          <div class="tools-row">
+            <div class="tool-chip" title="ChatGPT">GPT</div>
+            <div class="tool-chip" title="Midjourney">MJ</div>
+            <div class="tool-chip" title="Photoshop">Ps</div>
+            <div class="tool-chip" title="Adobe AI">Ai</div>
+            <div class="tool-chip" title="Canva">⬡</div>
+            <div class="tool-chip" title="Code"> &lt;/&gt; </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery + side promos -->
+    <section>
+      <div class="section-head">
+        <h2>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/></svg>
+          أحدث صور <span class="hl">AI</span> مع البرومتات
+        </h2>
+        <div class="filters">
+          <span class="arrowbtn">‹</span>
+          <span class="filter">Cyberpunk</span>
+          <span class="filter">Fantasy</span>
+          <span class="filter">Anime</span>
+          <span class="filter">Realistic</span>
+          <span class="filter active">الكل</span>
+          <span class="arrowbtn">›</span>
+        </div>
+      </div>
+
+      <div class="gallery-row">
+        <div class="gallery">
+          <div class="card-img">
+            <div class="bg b1"></div>
+            <div class="heart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg></div>
+            <div class="info">
+              <div class="name">Cyber Samurai</div>
+              <div class="src">
+                <span>⛩ Midjourney</span>
+                <span class="copy"><svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-img">
+            <div class="bg b2"></div>
+            <div class="heart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg></div>
+            <div class="info">
+              <div class="name">Astronaut</div>
+              <div class="src">
+                <span>⊕ DALL·E 3</span>
+                <span class="copy"><svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-img">
+            <div class="bg b3"></div>
+            <div class="heart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg></div>
+            <div class="info">
+              <div class="name">Fantasy World</div>
+              <div class="src">
+                <span>✦ Midjourney</span>
+                <span class="copy"><svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-img">
+            <div class="bg b4"></div>
+            <div class="heart"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg></div>
+            <div class="info">
+              <div class="name">Neon Car</div>
+              <div class="src">
+                <span>⚡ Leonardo AI</span>
+                <span class="copy"><svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web Developer promo -->
+        <div class="promo webdev">
+          <div class="bg"></div>
+          <div class="promo-content">
+            <div class="promo-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13 5-2 14"/></svg>
+            </div>
+            <h3>Web Developer</h3>
+            <p>تعلم - مشاريع - أكواد</p>
+            <a class="btn" href="#">استكشف</a>
+            <div class="promo-figure"></div>
+          </div>
+        </div>
+
+        <!-- CyberSecurity promo -->
+        <div class="promo cyber">
+          <div class="bg"></div>
+          <div class="promo-content">
+            <div class="promo-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.4 3.5 8.4 8 9 4.5-.6 8-4.6 8-9V6l-8-3z"/></svg>
+            </div>
+            <h3>CyberSecurity</h3>
+            <p>تعلم - أدوات - حماية</p>
+            <a class="btn" href="#">استكشف</a>
+            <div class="promo-figure"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom grid -->
+    <section class="bottom-grid">
+
+      <!-- Featured article -->
+      <div class="feature-card">
+        <div class="img cyber">
+          <span class="badge">مقال مميز</span>
+        </div>
+        <div class="body">
+          <h3>كيف تحمي حساباتك من الاختراق؟</h3>
+          <p>دليل شامل لحماية حساباتك على الإنترنت خطوة بخطوة.</p>
+          <a class="btn btn-outline" href="#">قراءة المزيد</a>
+        </div>
+      </div>
+
+      <!-- Latest articles list -->
+      <div class="panel list-panel">
+        <div class="panel-title">
+          أحدث المقالات
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        </div>
+
+        <div class="article-item">
+          <div class="article-thumb">🌐</div>
+          <div class="article-info">
+            <h4>تعلم HTML من الصفر</h4>
+            <div class="date">2024-05-20</div>
+          </div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-thumb">🤖</div>
+          <div class="article-info">
+            <h4>أفضل أدوات الذكاء الاصطناعي</h4>
+            <div class="date">2024-05-18</div>
+          </div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-thumb">💡</div>
+          <div class="article-info">
+            <h4>ما هو Prompt Engineering؟</h4>
+            <div class="date">2024-05-15</div>
+          </div>
+        </div>
+
+        <div class="article-item">
+          <div class="article-thumb">🛡</div>
+          <div class="article-info">
+            <h4>أساسيات الشبكات للمبتدئين</h4>
+            <div class="date">2024-05-12</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Useful tools -->
+      <div class="panel list-panel">
+        <div class="panel-title">
+          أدوات مفيدة
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+
+        <div class="tool-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/></svg>
+          مولد Prompts احترافي
+        </div>
+        <div class="tool-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m13 5-2 14"/></svg>
+          محول أكواد
+        </div>
+        <div class="tool-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 15 3-3-3-3"/><path d="m9 9-3 3 3 3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          مصحح الأكواد
+        </div>
+        <div class="tool-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.5.5.9 1.1 1 2.5h6c.1-1.4.5-2 1-2.5A6 6 0 0 0 12 2z"/></svg>
+          مولد أسماء مشاريع
+        </div>
+
+        <a class="btn btn-grad" href="#">عرض جميع الأدوات</a>
+      </div>
+
+      <!-- Projects -->
+      <div class="feature-card projects-card">
+        <div class="img">
+          <span class="badge">أحدث مشاريعي</span>
+        </div>
+        <div class="body">
+          <h3>مشاريع تطوير وذكاء اصطناعي</h3>
+          <p>تصفح آخر الأعمال والمشاريع التقنية التي تم إنجازها.</p>
+          <a class="btn btn-grad" href="#">عرض جميع المشاريع</a>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="footer-note">© 2024 Nexora Lab — جميع الحقوق محفوظة</div>
+  </main>
+</div>
+</body>
+</html>
